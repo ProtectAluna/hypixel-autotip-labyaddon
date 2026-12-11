@@ -8,6 +8,7 @@ public class AutoTipChatListener {
   private static final String ALREADY_TIPPED_MESSAGE =
       "You already tipped everyone that has boosters active, so there isn't anybody to be tipped right now!";
 
+  @SuppressWarnings("unused")
   @Subscribe
   public void onChatReceive(ChatReceiveEvent event) {
     if (event.chatMessage().getPlainText().trim().equalsIgnoreCase(ALREADY_TIPPED_MESSAGE)) {

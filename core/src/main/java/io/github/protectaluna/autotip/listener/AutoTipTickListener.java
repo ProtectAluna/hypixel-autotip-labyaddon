@@ -20,6 +20,7 @@ public class AutoTipTickListener {
     this.addon = addon;
   }
 
+  @SuppressWarnings("unused")
   @Subscribe
   public void onGameTick(GameTickEvent event) {
     if (event.phase() != Phase.PRE) {
