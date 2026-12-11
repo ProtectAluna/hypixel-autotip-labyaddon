@@ -3,16 +3,18 @@ plugins {
     id("net.labymod.labygradle.addon")
 }
 
-val versions = providers.gradleProperty("net.labymod.minecraft-versions").get().split(";")
+val supportedMinecraftVersions = listOf(
+    "1.8.9", "26.2", "26.3", "26.4"
+)
 
-group = "org.example"
+group = "io.github.protectaluna"
 version = providers.environmentVariable("VERSION").getOrElse("1.0.0")
 
 labyMod {
-    defaultPackageName = "org.example" //change this to your main package name (used by all modules)
+    defaultPackageName = "io.github.protectaluna.autotip"
 
     minecraft {
-        registerVersion(versions.toTypedArray()) {
+        registerVersion(supportedMinecraftVersions.toTypedArray()) {
             runs {
                 getByName("client") {
                     // When the property is set to true, you can log in with a Minecraft account
@@ -23,11 +25,11 @@ labyMod {
     }
 
     addonInfo {
-        namespace = "example"
-        displayName = "ExampleAddon"
-        author = "Example Author"
-        description = "Example Description"
-        minecraftVersion = "*"
+        namespace = "autotip"
+        displayName = "Hypixel AutoTip"
+        author = "Cassilie"
+        description = "Automatically sends /tip all on Hypixel and configured server domains."
+        minecraftVersion = supportedMinecraftVersions.joinToString(",")
         version = rootProject.version.toString()
     }
 }

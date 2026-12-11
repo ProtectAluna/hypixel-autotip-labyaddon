@@ -1,0 +1,17 @@
+{
+  "autotip": {
+    "settings": {
+      "enabled": {
+        "name": "Enabled"
+      },
+      "allowedDomains": {
+        "name": "Allowed server domains",
+        "description": "Comma-separated domains; subdomains are also allowed. Example: hypixel.net, cassilie.pet"
+      },
+      "intervalMinutes": {
+        "name": "Tip interval (minutes)",
+        "description": "Time between automatic tips. The first tip is sent when you join a server."
+      }
+    }
+  }
+}
