@@ -13,7 +13,7 @@ public class AutoTipAddon extends LabyAddon<AutoTipConfiguration> {
     this.registerSettingCategory();
 
     this.registerListener(new AutoTipTickListener(this));
-    this.registerListener(new AutoTipChatListener());
+    this.registerListener(new AutoTipChatListener(this));
 
     this.logger().info("Enabled the Addon");
   }
